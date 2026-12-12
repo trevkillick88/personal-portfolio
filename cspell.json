@@ -1,0 +1,17 @@
+{
+    "version": "0.2",
+    "language": "en,en-GB",
+    "files": ["src/**/*.{ts,tsx}"],
+    "dictionaryDefinitions": [
+        {
+            "name": "project-words",
+            "path": "./words.txt",
+            "addWords": true
+        }
+    ],
+    "dictionaries": ["project-words"],
+    "ignoreRegExpList": [
+        "/from\\s+['\"][^'\"]*['\"]/g",
+        "/import\\s+['\"][^'\"]*['\"]/g"
+    ]
+}

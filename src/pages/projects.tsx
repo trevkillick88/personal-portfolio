@@ -1,29 +1,25 @@
-
-import React from "react";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faSquareGithub,faReact } from '@fortawesome/free-brands-svg-icons'
-import { isDark } from '../types/theme.tsx';
-import { useTheme } from '../context/theme.tsx';
-import { useTelemetryDeck } from "@typedigital/telemetrydeck-react";
-import { useLocation  } from "react-router-dom";
+import type React from 'react'
+import { usePageMeta } from '../hooks/usepagemeta.ts'
+import { FaIcon } from '../components/faicon.tsx'
+import { faSquareGithub, faReact } from '@fortawesome/free-brands-svg-icons'
+import { isDark } from '../types/theme.tsx'
+import { useTheme } from '../context/theme.tsx'
 
 /**
  * Project Page Function
  * @returns {React.ReactElement} - React Element
  */
-function Projects():React.ReactElement {
-    const location = useLocation();
-    const { signal } = useTelemetryDeck();
-    React.useEffect(() => {
-        (async () => {
-        const { pathname } = window.location;
-        await signal("pageview", { component: "Page", path: pathname });
-        })();
-    }, [location,signal]);
+function Projects(): React.ReactElement {
+    usePageMeta({
+        title: 'Projects | Trev Killick',
+        description:
+            'Projects by Trev Killick, including TrevKillick.dev built with React, TypeScript, Tailwind CSS and GitHub Actions.',
+        path: '/projects',
+    })
     //-- Consume the context provider for updates
-    useTheme();
+    useTheme()
     //-- Use to switch screenplays
-    const isThemeDark = isDark();
+    const isThemeDark = isDark()
 
     return (
         <>
@@ -52,7 +48,8 @@ function Projects():React.ReactElement {
                     </h1>
 
                     <p className="mt-8 text-pretty text-lg font-medium text-gray-600 dark:text-gray-400 sm:text-xl/8">
-                        I have worked on a variety of projects using different technologies. Here are a few examples.
+                        I have worked on a variety of projects using different
+                        technologies. Here are a few examples.
                     </p>
                 </div>
             </div>
@@ -66,12 +63,17 @@ function Projects():React.ReactElement {
                                     Portfolio
                                 </p>
 
-                                <h1 className="mt-2 text-pretty text-4xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
+                                <h2 className="mt-2 text-pretty text-4xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
                                     TrevKillick.dev
-                                </h1>
+                                </h2>
 
                                 <p className="mt-6 text-xl/8 text-gray-600 dark:text-gray-300">
-                                    Whilst interested in developing my understanding of JS Frameworks outside of AngularJS I created TrevKillick.dev as a way to explore react, not the best choice for a static personal site but the project allowed me to explore the framework and tooling.
+                                    Whilst interested in developing my
+                                    understanding of JS Frameworks outside of
+                                    AngularJS I created TrevKillick.dev as a way
+                                    to explore react, not the best choice for a
+                                    static personal site but the project allowed
+                                    me to explore the framework and tooling.
                                 </p>
                             </div>
                         </div>
@@ -81,9 +83,14 @@ function Projects():React.ReactElement {
                         <img
                             alt="TrevKillick.dev"
                             className="w-[48rem] max-w-none rounded-xl bg-gray-900 shadow-xl ring-1 ring-gray-400/10 sm:w-[57rem]"
-                            height="912px"
-                            src={isThemeDark?"./assets/trevkillick_dev_dark.webp":"./assets/trevkillick_dev_light.webp"}
-                            width="788px"
+                            decoding="async"
+                            height={1261}
+                            src={
+                                isThemeDark
+                                    ? '/assets/trevkillick_dev_dark.webp'
+                                    : '/assets/trevkillick_dev_light.webp'
+                            }
+                            width={1461}
                         />
                     </div>
 
@@ -91,12 +98,18 @@ function Projects():React.ReactElement {
                         <div className="lg:pr-4">
                             <div className="max-w-xl text-base/7 text-gray-600 dark:text-gray-300 lg:max-w-lg">
                                 <p>
-                                    Here are just a few of the technologies I got to explore whilst working on this project, I have dabbled with most in the past but its always a better experience and you learn more to create something from scratch and go through the learning curve getting it to build and deploy to production
+                                    Here are just a few of the technologies I
+                                    got to explore whilst working on this
+                                    project, I have dabbled with most in the
+                                    past but its always a better experience and
+                                    you learn more to create something from
+                                    scratch and go through the learning curve
+                                    getting it to build and deploy to production
                                 </p>
 
                                 <ul className="mt-8 space-y-8 text-gray-600 dark:text-gray-400">
                                     <li className="flex gap-x-3">
-                                        <FontAwesomeIcon
+                                        <FaIcon
                                             aria-hidden="true"
                                             className="mt-1 size-5 flex-none text-sky-500 dark:text-sky-400"
                                             icon={faReact}
@@ -105,15 +118,16 @@ function Projects():React.ReactElement {
                                         <span>
                                             <strong className="font-semibold text-gray-900 dark:text-white">
                                                 React.
-                                            </strong>
-
-                                            {' '}
-                                            Initially setup using Vite, I got to grips with a very different way of working in react.
+                                            </strong>{' '}
+                                            Initially setup using Vite, I got to
+                                            grips with a very different way of
+                                            working in react.
                                         </span>
                                     </li>
 
                                     <li className="flex gap-x-3">
                                         <svg
+                                            aria-hidden="true"
                                             className="mt-1 size-5 flex-none text-sky-500 dark:text-sky-400"
                                             viewBox="0 0 128 128"
                                         >
@@ -133,15 +147,16 @@ function Projects():React.ReactElement {
                                         <span>
                                             <strong className="font-semibold text-gray-900 dark:text-white">
                                                 TypeScript.
-                                            </strong>
-
-                                            {' '}
-                                            My professional day to day is spent working with JS so using this project to work a little more with TypeScript.
+                                            </strong>{' '}
+                                            My professional day to day is spent
+                                            working with JS so using this
+                                            project to work a little more with
+                                            TypeScript.
                                         </span>
                                     </li>
 
                                     <li className="flex gap-x-3">
-                                        <FontAwesomeIcon
+                                        <FaIcon
                                             aria-hidden="true"
                                             className="mt-1 size-5 flex-none text-sky-500 dark:text-sky-400"
                                             icon={faSquareGithub}
@@ -150,15 +165,17 @@ function Projects():React.ReactElement {
                                         <span>
                                             <strong className="font-semibold text-gray-900 dark:text-white">
                                                 GitHub Actions.
-                                            </strong>
-
-                                            {' '}
-                                            On commit the project is linted, built and if no errors pushed to my hosting provider with Git Hub Actions.
+                                            </strong>{' '}
+                                            On commit the project is linted,
+                                            built and if no errors pushed to my
+                                            hosting provider with Git Hub
+                                            Actions.
                                         </span>
                                     </li>
 
                                     <li className="flex gap-x-3">
                                         <svg
+                                            aria-hidden="true"
                                             className="mt-1 size-5 flex-none text-sky-500 dark:text-sky-400"
                                             viewBox="0 0 128 128"
                                         >
@@ -171,16 +188,21 @@ function Projects():React.ReactElement {
                                         <span>
                                             <strong className="font-semibold text-gray-900 dark:text-white">
                                                 TailWindCSS.
-                                            </strong>
-
-                                            {' '}
-                                            TailWindCSS allows me to create great looking pages without having to worry about all the CSS styles I need to setup.
+                                            </strong>{' '}
+                                            TailWindCSS allows me to create
+                                            great looking pages without having
+                                            to worry about all the CSS styles I
+                                            need to setup.
                                         </span>
                                     </li>
                                 </ul>
 
                                 <p className="mt-8">
-                                    I still have a lot to learn with regards to React but it was a great learning experience, I even managed to get some pretty decent Lighthouse scores especially for accessibility.
+                                    I still have a lot to learn with regards to
+                                    React but it was a great learning
+                                    experience, I even managed to get some
+                                    pretty decent Lighthouse scores especially
+                                    for accessibility.
                                 </p>
 
                                 <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
@@ -188,7 +210,10 @@ function Projects():React.ReactElement {
                                 </h2>
 
                                 <p className="mt-6">
-                                    With so much of my development experience being proprietary and not Open Source, this project was a good start to publishing code publicly. View project on{' '}
+                                    With so much of my development experience
+                                    being proprietary and not Open Source, this
+                                    project was a good start to publishing code
+                                    publicly. View project on{' '}
                                     <a
                                         className="text-sky-500 dark:text-sky-400 hover:text-sky-500/60 dark:hover:text-sky-400/60"
                                         href="https://github.com/trevkillick88/personal-portfolio"
@@ -203,8 +228,7 @@ function Projects():React.ReactElement {
                     </div>
                 </div>
             </div>
-
         </>
     )
 }
-export default Projects;
+export default Projects

@@ -11,11 +11,8 @@
     "compilerOptions": {
         "strict": true,
         "noImplicitAny": true,
-        "baseUrl": ".",
         "paths": {
-            "@/*": [
-                "./src/*"
-            ]
+            "@/*": ["./src/*"]
         }
     }
 }

@@ -1,21 +1,12 @@
-
-import React from "react";
-import { useTelemetryDeck } from "@typedigital/telemetrydeck-react";
-import { useLocation  } from "react-router-dom";
+import type React from 'react'
+import { usePageMeta } from '../hooks/usepagemeta.ts'
 
 /**
  * NotFound Page Function
  * @returns {React.ReactElement} - React Element
  */
-function NotFound():React.ReactElement {
-    const location = useLocation();
-    const { signal } = useTelemetryDeck();
-    React.useEffect(() => {
-        (async () => {
-        const { pathname } = window.location;
-        await signal("pageview", { component: "Page", path: pathname });
-        })();
-    }, [location,signal]);
+function NotFound(): React.ReactElement {
+    usePageMeta({ title: 'Page not found | Trev Killick', noindex: true })
     return (
         <>
             <div
@@ -48,7 +39,7 @@ function NotFound():React.ReactElement {
                 </div>
             </div>
         </>
-    );
+    )
 }
 
-export default NotFound;
+export default NotFound

@@ -1,0 +1,86 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": ["**", "!!**/dist", "!!**/build"]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "jsxQuoteStyle": "double",
+            "semicolons": "asNeeded"
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "domains": {
+            "react": "recommended"
+        },
+        "rules": {
+            "preset": "recommended",
+            "a11y": {
+                "noAutofocus": "error",
+                "noLabelWithoutControl": "error",
+                "noNoninteractiveElementInteractions": "error",
+                "noStaticElementInteractions": "error",
+                "useAriaActivedescendantWithTabindex": "error",
+                "useFocusableInteractive": "error",
+                "noSvgWithoutTitle": "warn",
+                "noAmbiguousAnchorText": "warn"
+            },
+            "correctness": {
+                "useExhaustiveDependencies": "warn",
+                "useHookAtTopLevel": "error",
+                "noUnusedVariables": "error",
+                "noUnusedImports": "error"
+            },
+            "style": {
+                "noInferrableTypes": "error",
+                "noNonNullAssertion": "error",
+                "noNamespace": "error",
+                "useConst": "error",
+                "useFragmentSyntax": "error",
+                "useSelfClosingElements": "error",
+                "useConsistentCurlyBraces": "error",
+                "useComponentExportOnlyModules": {
+                    "level": "warn",
+                    "options": {
+                        "allowConstantExport": true
+                    }
+                }
+            },
+            "suspicious": {
+                "noExplicitAny": "error",
+                "noArrayIndexKey": "error",
+                "noCommentText": "error",
+                "noConfusingVoidType": "error"
+            },
+            "security": {
+                "noBlankTarget": "error",
+                "noDangerouslySetInnerHtml": "error"
+            }
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    }
+}

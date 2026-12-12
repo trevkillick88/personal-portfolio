@@ -425,7 +425,9 @@ function Home(): React.ReactElement {
                                         decoding="async"
                                         height={384}
                                         loading="lazy"
-                                        src="/assets/trev.webp"
+                                        sizes="(min-width: 1024px) 384px, (min-width: 768px) 672px, calc(100vw - 96px)"
+                                        src="/assets/trev-800.webp"
+                                        srcSet="/assets/trev-400.webp 400w, /assets/trev-600.webp 600w, /assets/trev-800.webp 800w, /assets/trev-1000.webp 1000w"
                                         width={384}
                                     />
 

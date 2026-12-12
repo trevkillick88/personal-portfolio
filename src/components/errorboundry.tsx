@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Component } from 'react'
-import * as Sentry from '@sentry/react'
+import { captureException } from '../sentry.ts'
 
 interface Props {
     readonly children: React.ReactNode
@@ -36,7 +36,7 @@ class ErrorBoundary extends Component<Props, State> {
             { name, message },
             errorInfo,
         )
-        Sentry.captureException(error, {
+        captureException(error, {
             extra: { componentStack: errorInfo.componentStack },
         })
     }

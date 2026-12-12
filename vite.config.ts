@@ -1,5 +1,5 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import Sitemap from 'vite-plugin-sitemap'
@@ -30,6 +30,30 @@ const checkDates = (mode: string, isBuild: boolean) => {
     console.warn(`\n⚠️  ${message}\n`)
 }
 
+/**
+ * Inline the (small) main stylesheet into index.html so it doesn't block first
+ * paint with an extra request. The .css file is still emitted for anything else.
+ */
+const inlineCss = (): Plugin => ({
+    name: 'inline-css',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+        order: 'post',
+        handler(html, { bundle }) {
+            if (!bundle) return html
+            return html.replace(
+                /<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/g,
+                (tag, fileName: string) => {
+                    const asset = bundle[fileName]
+                    if (asset?.type !== 'asset') return tag
+                    return `<style>${String(asset.source)}</style>`
+                },
+            )
+        },
+    },
+})
+
 // https://vite.dev/config/
 export default defineConfig(({ mode, command }) => {
     checkDates(mode, command === 'build')
@@ -45,6 +69,7 @@ export default defineConfig(({ mode, command }) => {
             sourcemap: true,
         },
         plugins: [
+            inlineCss(),
             basicSsl(),
             react(),
             Sitemap({

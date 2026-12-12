@@ -2,21 +2,33 @@ import { createRoot } from 'react-dom/client'
 import App from './app.tsx'
 import ErrorBoundary from './components/errorboundry.tsx'
 import { ThemeProvider } from './theme.tsx'
-import * as Sentry from '@sentry/react'
+import { bufferEarlyErrors, loadSentry } from './sentry.ts'
+
 import {
     TelemetryDeckProvider,
     createTelemetryDeck,
 } from '@typedigital/telemetrydeck-react'
+
+// Catch errors thrown before Sentry has loaded
+bufferEarlyErrors()
 
 const td = createTelemetryDeck({
     appID: import.meta.env.VITE_APP_ID ?? 'anonymous',
     clientUser: 'anonymous',
 })
 
-Sentry.init({
-    dsn: 'https://464223fe3668387613f4f1e37dc3a3f7@o4508902300123136.ingest.de.sentry.io/4508902301499472',
-    // Error capture only: no tracing or session replay (see bundleSizeOptimizations in vite.config.ts)
-})
+// Load Sentry once the page has finished loading so it doesn't delay first paint
+if (document.readyState === 'complete') {
+    loadSentry().catch(() => undefined)
+} else {
+    window.addEventListener(
+        'load',
+        () => {
+            loadSentry().catch(() => undefined)
+        },
+        { once: true },
+    )
+}
 const container = document.getElementById('app-container')
 
 if (container) {

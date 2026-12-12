@@ -33,6 +33,9 @@ export function loadSentry(): Promise<SentryModule> {
         Sentry.init({
             dsn: 'https://464223fe3668387613f4f1e37dc3a3f7@o4508902300123136.ingest.de.sentry.io/4508902301499472',
             // Error capture only: no tracing or session replay (see bundleSizeOptimizations in vite.config.ts)
+            // Drop session tracking: it sends a "session started" request on every visit, we only want errors
+            integrations: (defaults) =>
+                defaults.filter(({ name }) => name !== 'BrowserSession'),
         })
         // Sentry's own global handlers take over from here
         window.removeEventListener('error', onError)

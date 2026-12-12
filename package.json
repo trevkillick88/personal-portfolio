@@ -34,7 +34,6 @@
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-basic-ssl": "^2.3.0",
-        "@vitejs/plugin-legacy": "^8.2.5",
         "@vitejs/plugin-react-swc": "^4.3.3",
         "cspell": "^10.7.0",
         "react-router-dom": "^7.18.7",

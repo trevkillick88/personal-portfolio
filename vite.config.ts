@@ -5,7 +5,6 @@ import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import Sitemap from 'vite-plugin-sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { compression } from 'vite-plugin-compression2'
-import legacy from '@vitejs/plugin-legacy'
 import basicSsl from '@vitejs/plugin-basic-ssl'
 
 const REQUIRED_DATES = [
@@ -83,9 +82,6 @@ export default defineConfig(({ mode, command }) => {
                 /* pass your config */
             }),
             compression(),
-            legacy({
-                targets: ['defaults', 'not IE 11'],
-            }),
             sentryVitePlugin({
                 org: 'trev-killick',
                 project: 'personal-portfolio',
